@@ -1,0 +1,388 @@
+
+:root {
+    --primary-color: #c5bcbe; /* A deep, rich royal blue */
+    --accent-color: #0b0a3f; /* A vibrant, elegant gold */
+    --secondary-color: #f5f5f5; /* A soft, neutral gray for backgrounds */
+    --card-background: #ffffff;
+    --text-color: #1a202c; /* Darker text for readability */
+    --light-text-color: #4a5568; /* Muted text for paragraphs */
+    --border-color: #e2e8f0;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Playfair Display', serif; /* Elegant serif font for body text */
+    margin: 0;
+    padding: 0;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    line-height: 1.8;
+}
+
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif; /* Modern sans-serif for headings */
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+h1 {
+    font-size: 3.5rem;
+    color: white;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    transition: text-shadow 0.3s ease-in-out;
+    cursor: pointer;
+    display: block;
+    margin: 0; /* Ensures no extra space from default margins */
+}
+
+h1:hover {
+    text-shadow: 0 0 20px #fff, 0 0 30px #fff, 0 0 40px var(--accent-color), 0 0 50px var(--accent-color);
+}
+
+h2 {
+    font-size: 2rem;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-top: 0;
+}
+
+p {
+    color: var(--light-text-color);
+    font-size: 1.1rem;
+    margin: 0; /* Ensures no extra space from default margins */
+}
+
+
+
+.header, .footer {
+    background-color: var(--primary-color);
+    color: #ecf0f1;
+    text-align: center;
+    padding: 6rem 1rem;
+    border-bottom: 3px solid var(--accent-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.header p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    color: #bdc3c7;
+    transition: text-shadow 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.header p:hover {
+    text-shadow: 0 0 15px #fff, 0 0 20px #fff, 0 0 25px var(--accent-color);
+}
+
+.footer {
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-bottom: none;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    gap: 0;
+}
+
+
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 3rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 8px 24px var(--shadow-light);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Sizing and Dimensions */
+.box-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e6eefc; /* Light blue */
+    border: 1px solid #c1d0ed; /* Slightly darker blue */
+    border-radius: 8px;
+    font-weight: bold;
+    color: #495057;
+    transition: all 0.3s ease;
+}
+
+.box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.small {
+    width: 60px;
+    height: 60px;
+    font-size: 0.8rem; /* Smaller font size for the small box */
+}
+
+.medium {
+    width: 100px;
+    height: 100px;
+    font-size: 1.2rem; /* Medium font size for the medium box */
+}
+
+.large {
+    width: 140px;
+    height: 140px;
+    font-size: 1.8rem; /* Larger font size for the large box */
+}
+
+/* Floating Content */
+.float-box {
+    width: 48%;
+    height: 120px;
+    float: left;
+    margin: 1%;
+    justify-content: center;
+    background: #f0f6ff;
+    border: 2px dashed var(--accent-color);
+    text-align: center;
+    line-height: 120px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background 0.3s;
+    position: center;
+}
+
+.float-box:hover {
+    background: #dde6f3;
+}
+
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.grid-item {
+    background: #fffaf0; /* Light yellow/cream */
+    padding: 25px;
+    text-align: center;
+    border: 1px solid #f9e29f; /* Light gold border */
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.grid-item:hover {
+    transform: translateY(-3px);
+}
+
+/* Positioning */
+.relative-box {
+    position: relative;
+    width: 250px;
+    height: 150px;
+    background: #fefbe7; 
+    padding: 20px;
+    border: 2px solid var(--accent-color);
+    border-radius: 10px;
+}
+
+.absolute-box {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+/* Visual Styling */
+.style-group {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.background-box {
+    background: url("https://plus.unsplash.com/premium_photo-1664640458531-3c7cca2a9323?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") no-repeat center/cover;
+    height: 200px;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.border-box {
+    border: 4px solid var(--accent-color);
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.shadow-box {
+    width: 250px;
+    height: 120px;
+    background: #fffbe6; /* Light gold */
+    border: 1px solid #DAA520; /* Darker gold */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    text-align: center;
+    line-height: 120px;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.gradient-box {
+    width: 300px;
+    height: 120px;
+    background: linear-gradient(to right, #FFD700, #DAA520);
+    color: white;
+    text-align: center;
+    line-height: 120px;
+    border-radius: 10px;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+/* Transform */
+.transform-box {
+    width: 150px;
+    height: 150px;
+    background: var(--accent-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+.transform-box:hover {
+    transform: rotate(10deg) scale(1.1);
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 1.5rem;
+    box-shadow: 0 4px 15px var(--shadow-light);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+
+.nav{
+
+}
+
+.footer{
+    
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    text-align: left;
+    transition: background-color 0.3s;
+}
+
+th {
+    background: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+tr:hover {
+    background-color: #e9ecef;
+}
+
+tr:first-child th:first-child { border-top-left-radius: 10px; }
+tr:first-child th:last-child { border-top-right-radius: 10px; }
+tr:last-child td:first-child { border-bottom-left-radius: 10px; }
+tr:last-child td:last-child { border-bottom-right-radius: 10px; }
+
+/*
+* =============================================
+* RESPONSIVE DESIGN
+* =============================================
+*/
+
+@media (max-width: 768px) {
+    .header {
+        padding: 4rem 1rem;
+        gap: 0.2rem;
+    }
+    .header h1 {
+        font-size: 3rem;
+    }
+    .header p {
+        font-size: 1.2rem;
+        padding: 0 10px;
+    }
+    .card {
+        padding: 2rem;
+    }
+    .box-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .float-box {
+        width: 100%;
+        float: none;
+        margin: 1% 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 3rem 0.5rem;
+        gap: 0.1rem;
+    }
+    .header h1 {
+        font-size: 2.2rem;
+    }
+    .header p {
+        font-size: 1rem;
+    }
+}
